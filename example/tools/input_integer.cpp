@@ -6,7 +6,7 @@
 
 int main(){
    pai_input::integer_details details;
-   details.title = "test titles";
+   details.title = "test 255>x>-2";
    details.value = -2;
    details.size.minimum = -2;
    details.size.maximum = 255;

@@ -5,12 +5,12 @@
 #include "input_string.hpp"
 
 /**
-* cin based not raw integer input fields. 
-* for usage example check the: 
+* cin based not raw integer input fields.
+* for usage example check the:
 * example/tools/input_integer.cpp
 */
 
-namespace pai_input { 
+namespace pai_input {
 
 struct integer_details{
     std::string title = " ";
@@ -23,7 +23,7 @@ bool integerCheck(
   std::string original,
   pai_input::integer_details details
 ){
-    // valid number check 
+    // valid number check
     if(
       std::to_string(
         strtol(original.c_str(), NULL, 0)
@@ -31,7 +31,7 @@ bool integerCheck(
       original != "."
     )
        return false;
-    // limit check 
+    // limit check
     if(
       value > details.size.maximum ||
       value < details.size.minimum 
@@ -82,7 +82,7 @@ int32_t integer (pai_input::integer_details details){
           details
         );
         failed = (!pai_input::integerCheck(
-          out, 
+          out,
           temp,
           details
         ));
