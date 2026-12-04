@@ -1,55 +1,45 @@
+/**
+ *
+ *  @Author: Soldy
+ *  @Email: soldy@gidigi.com
+ *  @desc: Config globalizer:
+ *  Help to configure a single call and then
+ *  make it globally accessible.
+**/
+
 #ifndef __PEGAITIVARN_TOOL_CONFIG
 #define __PEGAITIVARN_TOOL_CONFIG
 #include <string>
-#include <vector>
+#include <memory>
 #include <map>
 #include "../buffer/config.hpp"
 
 namespace pai_config{
-    pai_buffer::Config *conf = new pai_buffer::Config();
+    const std::shared_ptr<pai_buffer::Config> conf(std::make_shared<pai_buffer::Config>());
 
-    void set (
-      const std::string name,
-      const std::string val
-    ){
-          pai_config::conf->set(
-          name,
-          val
-        );
-    };
     void map (
-        std::map<std::string, std::string> map_
+      std::map<std::string, std::string> map_
     ){
-        for(auto const & [name, val] : map_){
-            pai_config::conf->set(
-                name,
-                val
-            );
-        }
+        conf->map(map_);
     };
     std::map<std::string, std::string> map(){
         return pai_config::conf->map();
     };
-    std::string get (const std::string name){
+    std::string get (const std::string & name_){
         return pai_config::conf->get(
-          name
+          name_
         );
     };
-    std::string get (const std::string name, std::string def){
+    std::string get (const std::string & name_, const std::string & def_){
         return pai_config::conf->get(
-          name,
-          def
+          name_,
+          def_
         );
     };
-    int getInt (const std::string name){
+    int getInt (const std::string & name_, const int & def_ = 0){
         return pai_config::conf->getInt(
-          name
-        );
-    };
-    int getInt (const std::string name, int def){
-        return pai_config::conf->getInt(
-          name,
-          def
+          name_,
+          def_
         );
     };
 };
